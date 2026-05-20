@@ -7,6 +7,7 @@ import { TechStackCarousel } from '@/components/sections/TechStackCarousel';
 import { BlogSection } from '@/components/sections/BlogSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">

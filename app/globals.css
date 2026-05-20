@@ -160,7 +160,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* scroll-behavior: smooth; removed to prevent conflict with GSAP ScrollTrigger */
 }
 
 .font-syne {
@@ -238,4 +238,49 @@ html {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* ── Project Card Styles ────────────────────── */
+.project-card {
+  border: 1px solid hsla(var(--primary-accent), 0.06);
+  transition: border-color 0.6s ease, box-shadow 0.6s ease, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, box-shadow;
+}
+
+.project-card:hover {
+  border-color: hsla(var(--primary-accent), 0.25);
+  box-shadow:
+    0 0 60px -15px hsla(var(--primary-accent), 0.12),
+    0 25px 50px -15px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 hsla(var(--primary-accent), 0.08);
+  transform: translateY(-6px);
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: linear-gradient(
+    135deg,
+    hsla(var(--primary-accent), 0.06) 0%,
+    transparent 50%,
+    hsla(var(--primary-accent), 0.03) 100%
+  );
+  z-index: 5;
+}
+
+.project-card:hover::after {
+  opacity: 1;
+}
+
+.project-number {
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), color 0.6s ease;
+}
+
+.project-card:hover .project-number {
+  transform: translateY(-8px) scale(1.05);
 }
