@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
 
 export async function POST(req: NextRequest) {
   try {
@@ -13,20 +12,6 @@ export async function POST(req: NextRequest) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
-    }
-
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    );
-
-    const { error: dbError } = await supabase.from('contact_messages').insert([
-      { name, email, subject: subject || '', message }
-    ]);
-
-    if (dbError) {
-      console.error('DB error:', dbError);
-      return NextResponse.json({ error: 'Failed to save message' }, { status: 500 });
     }
 
     try {
